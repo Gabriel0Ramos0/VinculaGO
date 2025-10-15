@@ -1,0 +1,107 @@
+<h2>Pagamentos</h2>
+
+<div class="fundoVerde">
+    <input class="fVerde" id="fundo-Verde" type="checkbox" onclick="alternarFundo()" checked>
+    <label for="fundo-Verde"></label>
+</div>
+
+<div id="carregando" style="display: none;">
+    <img src="pagamentoFeito.gif" alt="concluido">
+</div>
+<div id="conteudoPagarGrid" style="margin-top: 0px;">
+    <div class="buscar">
+        <h4 style="margin-top: 0px;">Selecionar Contrato</h4>
+        <p style="text-align: center;">Buscar Contrato: <input type="text" id="buscarContrato" class="formaInput"
+                placeholder="Buscar Contrato" title="Busque pelo Nome, Cliente ou Funcionários associados">
+        </p>
+        <button class="botao" style="margin-top: 0px;" onclick="buscarContrato()">Buscar</button>
+        <div id="listaContrato" class="cliente-lista"></div>
+    </div>
+    <div class="dadosContrato" style="margin-bottom: 0px; padding-bottom: 0px;">
+        <h4 id="tituloContrato" style="margin-bottom: 0px; border: none;">Dados do Contrato</h4>
+        <p id="infoDetalhes" style="margin-top: 110px;">Nenhum contrato exibido no momento.
+            Selecione um para visualizar os detalhes de pagamento.</p>
+        <div id="campoPagamento" style="display: none;">
+            <div id="selecaoBotao">
+                <div id="contratoVista" onclick="dadosAVista()">Pagar a Vista</div>
+                <div id="contratoPrazo" onclick="dadosAPrazo()">Pagar a Prazo</div>
+            </div>
+            <div id="dadosTelaContrato">
+                <div id="dadosContratoVista" style="display: none;">
+                    <div id="infoVista">
+                        <div>Valor Inicial: <span id="dadoValorVista"></span></div>
+                        <div>Valor Final: <span id="dadoValorFinalVista"></span></div>
+                        <div>Forma de Pagamento: <span id="dadoFormaPagamentoVista"></span></div>
+                        <div>Data de Início: <span id="dadoDataInicioVista"></span></div>
+                        <div>Data de Vencimento: <span id="dadoDataVencimentoVista"></span></div>
+                    </div>
+                    <div id="dadosVista" style="left: 345px;">
+                        <div class="campo">
+                            <p>Você está prestes a realizar o pagamento do contrato.
+                                <br>Confira o valor abaixo:
+                                <br><br><br>Pagar: <input id="dadoValorPagamentoVista" placeholder="R$ 00.000,00"
+                                    required oninput="formatarMoedaBR(this)">
+                            </p>
+                        </div>
+                        <button id="confirmarPagamentoVista" class="botao Verde"
+                            onclick="confirmarPagamentoVista()">Confirmar</button>
+                    </div>
+                    <div id="modalPagamentoVista" class="modal" style="display: none;">
+                        <div class="modal-content">
+                            <button id="fecharModalVista" class="botao Vermelho" onclick="fecharModalVista()">Fechar</button>
+                            <h3>Confirmar Pagamento à Vista</h3>
+                            <p>Deseja realmente confirmar o pagamento deste contrato?</p>
+                            <div id="resumoContratoVista" style="margin: 10px 0; font-size: 14px;"></div>
+                            <button id="FinalizarPagamentoVista" class="botao Verde" style="margin-left: 0;">Confirmar</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="dadosContratoPrazo" style="display: none;">
+                    <div id="infoPrazo">
+                        <div>Valor Inicial: <span id="dadoValorPrazo"></span></div>
+                        <div>Forma de Pagamento: <span id="dadoFormaPagamentoPrazo"></span></div>
+                        <div>Quantidade de Parcelas: <span id="dadoQtParcelas"></span></div>
+                        <div>Data de Início: <span id="dadoDataInicioPrazo"></span></div>
+                        <div>Data de Vencimento: <span id="dadoDataVencimentoPrazo"></span></div>
+                    </div>
+                    <p style="background-color: #fff3cd; color: #856404; border: 2px solid #ffeeba;
+                        padding: 10px 15px; border-radius: 15px; font-weight: bold; margin-top: 5px; 
+                        margin-left: 10px; width: 280px;" id="campoDivida">
+                        Pendente: <span id="divida"></span>
+                    </p>
+                    <div id="dadosPrazo" style="padding-left: 40px;">
+                        <div id="valoresPrazo">
+                            <p style="background-color: #d4edda; color: #155724; border: 2px solid #c3e6cb;
+                                padding: 10px 15px; border-radius: 15px; font-weight: bold;">
+                                Pago: <span id="valorPago"></span>
+                            </p>
+                            <p style="background-color: #fff3cd; color: #856404; border: 2px solid #ffeeba;
+                                padding: 10px 15px; border-radius: 15px; font-weight: bold;">
+                                A Pagar: <span id="valorAPagar"></span>
+                            </p>
+                        </div>
+                        <div id="parcelasContainerPagar"></div>
+                    </div>
+                    <div id="modalPagamento" class="modal" style="display: none;">
+                        <div class="modal-content">
+                            <button id="fecharModal" class="botao Vermelho">Fechar</button>
+                            <h3>Pagamento da <span id="parcelaNomeModal"></span></h3>
+                            <div id="situacao"></div>
+                            <p>Valor: <input id="valorModal" placeholder="R$ 00.000,00" required
+                                    oninput="formatarMoedaBRParcelas(this)"></p>
+                            <button id="confirmarPagamentoModal" class="botao Verde">Confirmar Pagamento</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="editarContrato" style="display: none;"></div>
+    <div id="resultadoPagamento"></div>
+</div>
+<div style="justify-content: center; display: flex; text-align: center; margin-top: 0px;">
+    <button id="attEditarContrato" class="botao" onclick="editarContrato()">Editar Contrato</button>
+    <button id="iniciarPagamento" class="botao Verde" onclick="iniciarPagamento()">Iniciar Pagamento</button>
+</div>
+
+<script type="text/javascript" src="/eel.js"></script>

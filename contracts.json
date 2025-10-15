@@ -1,0 +1,356 @@
+[
+    {
+        "nome": "Tec-Informática",
+        "valor_total": "R$ 20.000,00",
+        "valor_residencial": "R$ 5.000,00",
+        "porcentResidencial": "25.00%",
+        "valor_interiores": "R$ 15.000,00",
+        "porcentInteriores": "75.00%",
+        "formaPagamento": "A vista",
+        "valorFinalVista": "R$ 19.000,00",
+        "qtParcelas": null,
+        "valorParcelas": null,
+        "funcionarios": [
+            {
+                "id": "1",
+                "residencial": true,
+                "interiores": true
+            },
+            {
+                "id": "2",
+                "residencial": true,
+                "interiores": true
+            },
+            {
+                "id": "3",
+                "residencial": false,
+                "interiores": true
+            }
+        ],
+        "data_inicio": "2025-09-03",
+        "data_termino": "2025-09-30",
+        "descricao": "Prestação de Seviço Rápido!",
+        "id": 1,
+        "cliente_id": {
+            "tipo": "Pessoa Física",
+            "nome": "Gabriel",
+            "sobrenome": "Ramos",
+            "rg": "00.000.000-0",
+            "cpf": "099.316.689-03",
+            "contato": "(48) 99176-5222",
+            "endereco": "Rua Mário Luiz Cardozo 274",
+            "cidade": "Orleans",
+            "estado": "SC",
+            "cep": "88870-000",
+            "id": 1
+        }
+    },
+    {
+        "id": 2,
+        "nome": "Ações Justas",
+        "valor_total": "R$ 2.500.000,00",
+        "formaPagamento": "A prazo",
+        "valorFinalVista": null,
+        "valor_residencial": "R$ 2.000.000,00",
+        "porcentResidencial": "80.00%",
+        "valor_interiores": "R$ 500.000,00",
+        "porcentInteriores": "20.00%",
+        "data_inicio": "2025-09-03",
+        "data_termino": "2025-09-30",
+        "qtParcelas": "6",
+        "valorParcelas": [
+            {
+                "id": "parcela1",
+                "valor": "R$ 416.666,67",
+                "valorPago": 416666.67,
+                "status": "Pago",
+                "receberResidencial": 333333.34,
+                "receberInteriores": 83333.33,
+                "dataPagamento": "03/09/2025, 11:39"
+            },
+            {
+                "id": "parcela2",
+                "valor": "R$ 416.666,67",
+                "valorPago": 416666.67,
+                "status": "adiantado",
+                "receberResidencial": 333333.34,
+                "receberInteriores": 83333.33,
+                "dataPagamento": "03/09/2025, 11:39"
+            },
+            {
+                "id": "parcela3",
+                "valor": "R$ 416.666,67",
+                "valorPago": 83333.33000000002
+            },
+            {
+                "id": "parcela4",
+                "valor": "R$ 416.666,67"
+            },
+            {
+                "id": "parcela5",
+                "valor": "R$ 416.666,67"
+            },
+            {
+                "id": "parcela6",
+                "valor": "R$ 416.666,67"
+            }
+        ],
+        "descricao": "",
+        "cliente_id": {
+            "tipo": "Pessoa Física",
+            "nome": "Roberto",
+            "sobrenome": "Marques",
+            "rg": "11.111.111-1",
+            "cpf": "099.316.684-56",
+            "contato": "(00) 0000-0000",
+            "endereco": "Rua Mário Luiz Cardozo 274",
+            "cidade": "Orleans",
+            "estado": "SC",
+            "cep": "88870-000",
+            "id": 2
+        },
+        "funcionarios": [
+            {
+                "id": "1",
+                "residencial": true,
+                "interiores": true
+            },
+            {
+                "id": "2",
+                "residencial": true,
+                "interiores": true
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "nome": "DecoLar",
+        "valor_total": "R$ 1.750.000,00",
+        "formaPagamento": "A prazo",
+        "valorFinalVista": null,
+        "valor_residencial": "R$ 875.000,00",
+        "porcentResidencial": "50.00%",
+        "valor_interiores": "R$ 875.000,00",
+        "porcentInteriores": "50.00%",
+        "data_inicio": "2025-09-01",
+        "data_termino": "2025-09-30",
+        "qtParcelas": "personalizado",
+        "valorParcelas": [
+            {
+                "id": "parcela1",
+                "valor": "R$ 583.333,33",
+                "valorPago": 500000,
+                "status": "parcial",
+                "receberResidencial": 250000,
+                "receberInteriores": 250000,
+                "dataPagamento": "03/09/2025, 12:58"
+            },
+            {
+                "id": "parcela2",
+                "valor": "R$ 583.333,33"
+            },
+            {
+                "id": "parcela3",
+                "valor": "R$ 583.333,33"
+            }
+        ],
+        "descricao": "",
+        "cliente_id": {
+            "tipo": "Pessoa Física",
+            "nome": "Angela",
+            "sobrenome": "Maria",
+            "rg": "",
+            "cpf": "374.903.748-96",
+            "contato": "(48) 99176-5222",
+            "endereco": "Rua Mário Luiz Cardozo 274",
+            "cidade": "Orleans",
+            "estado": "SC",
+            "cep": "88870-000",
+            "id": 7
+        },
+        "funcionarios": [
+            {
+                "id": "2",
+                "residencial": true,
+                "interiores": true
+            },
+            {
+                "id": "3",
+                "residencial": false,
+                "interiores": true
+            }
+        ]
+    },
+    {
+        "nome": "Marcos Construções",
+        "valor_total": "R$ 250.000,00",
+        "valor_residencial": "R$ 87.500,00",
+        "porcentResidencial": "35.00%",
+        "valor_interiores": "R$ 162.500,00",
+        "porcentInteriores": "65.00%",
+        "formaPagamento": "A vista",
+        "valorFinalVista": "R$ 250.000,00",
+        "qtParcelas": null,
+        "valorParcelas": null,
+        "funcionarios": [
+            {
+                "id": "1",
+                "residencial": true,
+                "interiores": true
+            }
+        ],
+        "data_inicio": "2025-09-01",
+        "data_termino": "2025-09-30",
+        "descricao": "Suporte na parte residencial...",
+        "id": 4,
+        "cliente_id": {
+            "tipo": "Pessoa Física",
+            "nome": "Marcos",
+            "sobrenome": "Alberton",
+            "rg": "",
+            "cpf": "456.789.764-52",
+            "contato": "(48) 99176-5222",
+            "endereco": "Rua Mário Luiz Cardozo 274",
+            "cidade": "Orleans",
+            "estado": "SC",
+            "cep": "88870-000",
+            "id": 6
+        },
+        "status": "Pago",
+        "valorPago": "250000.00",
+        "receberResidencial": 87500,
+        "receberInteriores": 162500,
+        "dataHoraPagamento": "05/09/2025, 14:06"
+    },
+    {
+        "id": 5,
+        "nome": "Revenda de Carros",
+        "valor_total": "R$ 7.650.000,00",
+        "formaPagamento": "A prazo",
+        "valorFinalVista": null,
+        "valor_residencial": "R$ 76.500,00",
+        "porcentResidencial": "1.00%",
+        "valor_interiores": "R$ 7.573.500,00",
+        "porcentInteriores": "99.00%",
+        "data_inicio": "2025-09-10",
+        "data_termino": "2025-09-30",
+        "qtParcelas": "8",
+        "valorParcelas": [
+            {
+                "id": "parcela1",
+                "valor": "R$ 956.250,00",
+                "valorPago": 956250,
+                "status": "Pago",
+                "receberResidencial": 9562.5,
+                "receberInteriores": 946687.5,
+                "dataPagamento": "08/09/2025, 16:18"
+            },
+            {
+                "id": "parcela2",
+                "valor": "R$ 956.250,00"
+            },
+            {
+                "id": "parcela3",
+                "valor": "R$ 956.250,00"
+            },
+            {
+                "id": "parcela4",
+                "valor": "R$ 956.250,00"
+            },
+            {
+                "id": "parcela5",
+                "valor": "R$ 956.250,00"
+            },
+            {
+                "id": "parcela6",
+                "valor": "R$ 956.250,00"
+            },
+            {
+                "id": "parcela7",
+                "valor": "R$ 956.250,00"
+            },
+            {
+                "id": "parcela8",
+                "valor": "R$ 956.250,00"
+            }
+        ],
+        "descricao": "",
+        "cliente_id": {
+            "tipo": "Pessoa Jurídica",
+            "razaoSocial": "Revenda de Carros",
+            "nomeFantasia": "Giliard",
+            "cnpj": "08.486.180/0001-75",
+            "inscricaoEstadual": "",
+            "contato": "(48) 92543-5345",
+            "contato2": "",
+            "endereco": "Rua Mário Luiz Cardozo 274",
+            "cidade": "Orleans",
+            "estado": "SC",
+            "cep": "88870-000",
+            "id": 4
+        },
+        "funcionarios": [
+            {
+                "id": "1",
+                "residencial": true,
+                "interiores": false
+            },
+            {
+                "id": "3",
+                "residencial": false,
+                "interiores": true
+            },
+            {
+                "id": "4",
+                "residencial": true,
+                "interiores": true
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "nome": "LucroSilva",
+        "valor_total": "R$ 20.000,00",
+        "valor_residencial": "R$ 0,00",
+        "porcentResidencial": "0.00%",
+        "valor_interiores": "R$ 20.000,00",
+        "porcentInteriores": "100.00%",
+        "formaPagamento": "A vista",
+        "valorFinalVista": "R$ 20.000,00",
+        "qtParcelas": null,
+        "valorParcelas": null,
+        "funcionarios": [
+            {
+                "id": "3",
+                "residencial": false,
+                "interiores": true
+            },
+            {
+                "id": "4",
+                "residencial": false,
+                "interiores": true
+            },
+            {
+                "id": "5",
+                "residencial": false,
+                "interiores": true
+            }
+        ],
+        "data_inicio": "2025-09-03",
+        "data_termino": "2025-09-05",
+        "descricao": "Apenas Interior",
+        "cliente_id": {
+            "tipo": "Pessoa Física",
+            "nome": "José",
+            "sobrenome": "da Silva Rodrigues",
+            "rg": "",
+            "cpf": "324.576.625-34",
+            "contato": "(00) 00000-0000",
+            "endereco": "Rua Mário Luiz Cardozo 274",
+            "cidade": "Orleans",
+            "estado": "SC",
+            "cep": "88870-000",
+            "id": 3
+        }
+    }
+]

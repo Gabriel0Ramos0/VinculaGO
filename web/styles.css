@@ -1,0 +1,1654 @@
+body {
+    margin: 0px;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+}
+
+#pagina {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    display: grid;
+    grid-template-rows: 70px 60px 1fr 30px;
+    grid-template-areas:
+        "cabecalho"
+        "botoes"
+        "conteudo"
+        "rodaPe";
+}
+
+/* From Uiverse.io by vnuny */
+#pagina {
+    background-color: #e5e5f7;
+    opacity: 1;
+    background-image: repeating-radial-gradient(circle at 0 0,
+            transparent 0,
+            #e5e5f7 30px),
+        repeating-linear-gradient(#ffb5b58a, #ffb8b8);
+}
+
+.-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sairTela {
+    margin: 0px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 50px;
+}
+
+.cabecalho {
+    grid-area: cabecalho;
+}
+
+.cabecalho h1 {
+    font-size: 2.5em;
+    font-weight: 600;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    padding: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+    opacity: 0;
+    transform: translateY(-30px);
+    animation: fadeInUp 0.8s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.botoes .botao {
+    transition: all 0.2s ease;
+}
+
+.botoes .botao.ativo {
+    color: #ffffff;
+    background: linear-gradient(to right, #007bff, #0056b3);
+    border-color: #0056b3;
+    box-shadow: 0px 6px 12px rgba(0, 123, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+
+.botoes {
+    grid-area: botoes;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    transform: translateY(0);
+}
+
+.hidden-up {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    grid-area: botoes;
+}
+
+.hidden-up+#conteudo {
+    grid-area: botoes / botoes / conteudo / conteudo;
+}
+
+#conteudo {
+    margin: 20px;
+    margin-bottom: 0px;
+    grid-area: conteudo;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    color: black;
+    position: relative;
+    transition: background-color 0.6s ease-in-out, color 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+}
+
+#conteudo h2 {
+    margin-bottom: 10px;
+}
+
+#conteudo.intro {
+    background-color: #e9e9e9;
+}
+
+#conteudo.esmeralda {
+    background-color: #50c878;
+    background-image: linear-gradient(135deg, #3c9158, #2e8b57, #66cdaa, #002c00);
+    background-blend-mode: overlay;
+    box-shadow: 0 8px 20px rgba(0, 255, 0, 0.3);
+}
+
+#conteudo.esmeralda h2 {
+    color: white;
+}
+
+.rodaPe {
+    grid-area: rodaPe;
+}
+
+#taskList {
+    list-style-type: none;
+    padding: 0;
+}
+
+#taskList li {
+    margin: 5px 0;
+    padding: 5px;
+    border: 1px solid #ddd;
+}
+
+#menu {
+    position: absolute;
+    display: none;
+    top: 0px;
+    left: 0px;
+    width: 80px;
+}
+
+#menuUp {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: absolute;
+    top: 30px;
+    left: 170px;
+    cursor: pointer;
+    display: none;
+    background-color: white;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#menuUp:hover {
+    border: 2px solid #007bff;
+    transform: scale(1.1);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+#menuUp img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.botao {
+    all: unset;
+    display: inline-block;
+    padding: 12px 24px;
+    width: 150px;
+    height: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #004a99;
+    background: linear-gradient(to right, #f9f9fb, #f0f0f5);
+    border-radius: 12px;
+    border: 1px solid #bcdcff;
+    box-shadow: inset 0 0 0 transparent, 0 2px 6px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 20px 0 20px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.botao::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 123, 255, 0.05);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.botao:hover::before {
+    opacity: 1;
+}
+
+.botao:hover {
+    color: #ffffff;
+    background: linear-gradient(to right, #007bff, #0056b3);
+    border-color: #0056b3;
+    box-shadow: 0px 6px 12px rgba(0, 123, 255, 0.2);
+    transform: translateY(-1px);
+    z-index: 1;
+}
+
+/* Botões com estado específico */
+#botaoEditar.ativo {
+    background-color: #e6f2ff;
+    color: #0056b3;
+    border-color: #99ccff;
+}
+
+#botaoSalvar.ativo {
+    background-color: #e7fbe9;
+    color: #198754;
+    border-color: #198754;
+}
+
+#botaoExcluir.ativo {
+    background-color: #fff0f0;
+    color: #c82333;
+    border-color: #c82333;
+}
+
+/* Hovers com cor personalizada */
+.botao.Verde:hover {
+    background: linear-gradient(to right, #28a745, #218838);
+    border-color: #1e7e34;
+    box-shadow: 0 0 12px rgba(40, 167, 69, 0.3);
+    color: #fff;
+}
+
+.botao.Vermelho:hover {
+    background: linear-gradient(to right, #dc3545, #bd2130);
+    border-color: #a81313;
+    box-shadow: 0 0 12px rgba(220, 53, 69, 0.3);
+    color: #fff;
+}
+
+#botaoEditar.ativo:hover,
+#botaoSalvar.ativo:hover,
+#botaoExcluir.ativo:hover {
+    color: #fff;
+}
+
+/* Detalhes do Menu */
+.vincula-center {
+    text-align: center;
+    color: #00ffe0;
+    animation: fadeInn 1.5s ease-in-out;
+}
+
+.vincula-logo {
+    width: 500px;
+    margin-top: 100px;
+    margin-bottom: 0px;
+    filter: drop-shadow(0 0 10px #00ffe0);
+}
+
+.vincula-subtitulo {
+    position: relative;
+    top: -40px;
+    left: 40%;
+    width: 400px;
+    font-size: 1.1em;
+    color: #19afdc;
+    opacity: 0.8;
+}
+
+@keyframes fadeInn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/*cadastro de cliente*/
+
+#conteudoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin: 20px auto;
+    margin-bottom: 0px;
+    max-width: 1200px;
+}
+
+#conteudoGridC {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin: 20px auto;
+    margin-bottom: 0px;
+    max-width: 1200px;
+}
+
+#conteudoPagarGrid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin: 20px auto;
+    margin-bottom: 0px;
+    max-width: 1250px;
+}
+
+#conteudoVerGrid {
+    display: grid;
+    height: 450px;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin: 20px;
+    margin-top: 10px;
+    margin-bottom: 0px;
+}
+
+#conteudoGrid h4,
+#conteudoGridC h4,
+#conteudoPagarGrid h4,
+#conteudoVerGrid h4 {
+    font-size: 1.2rem;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+    margin-top: 0px;
+    margin-bottom: 10px;
+}
+
+.formaInput {
+    padding: 4px 2px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.formaInput:focus {
+    border-color: #4CAF50;
+}
+
+.dados {
+    width: 360px;
+}
+
+.localizacao {
+    width: 310px;
+}
+
+.pessoal,
+.localizacao,
+.buscar,
+.dadosContrato {
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pessoal p,
+.localizacao p,
+.buscar p,
+.contratoLeft p,
+.contratoRigth p {
+    font-size: 14px;
+    margin: 10px;
+    text-align: end;
+}
+
+.pessoal p input {
+    top: 2px;
+    position: relative;
+}
+
+.localizacao p {
+    margin-top: -2px;
+}
+
+.localizacao p input {
+    width: 70%;
+}
+
+.cliente-lista {
+    width: 380px;
+    height: 175px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: left;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+}
+
+.cliente-item,
+.funcionario-item,
+.contrato-item {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.cliente-item:hover,
+.funcionario-item:hover,
+.contrato-item:hover {
+    background-color: #72c7fa;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.cliente-item.selecionado,
+.funcionario-item.selecionado,
+.contrato-item.selecionado {
+    background-color: #4fb3f5;
+    border: 1px solid #1976d2;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, border 0.2s ease;
+}
+
+#resultadoCliente,
+#resultadoContrato,
+#resultadoPagamento,
+#resultadoDetalhes {
+    top: 20px;
+    left: 30px;
+    position: absolute;
+}
+
+#resultadoPagamento {
+    background-color: white;
+    padding: 5px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos do Cadastro de Contrato */
+
+.dadosContrato {
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+#tituloDadosContrato {
+    margin-top: 0px;
+    width: 1175px;
+    text-align: left;
+    padding-left: 285px;
+}
+
+.dadosContrato::-webkit-scrollbar {
+    width: 8px;
+    height: 5px;
+}
+
+.dadosContrato::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dadosContrato::-webkit-scrollbar-thumb {
+    background-color: rgba(140, 136, 204, 0.4);
+    border-radius: 10px;
+    border: 2px solid rgba(200, 200, 255, 0.4);
+}
+
+.dadosContrato::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(120, 115, 185, 0.6);
+}
+
+.dadosContrato::-webkit-scrollbar-track {
+    background-color: rgba(240, 240, 240, 0.3);
+    border-radius: 10px;
+}
+
+#valorResidencial,
+#valorInteriores {
+    width: 112px;
+}
+
+#residencialPorcent,
+#interioresPorcent {
+    width: 45px;
+    text-align: center;
+}
+
+.contratoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+        "contratoleft"
+        "informação"
+        "participação";
+}
+
+.contratoLeft {
+    padding-right: 15px;
+    border-right: 1px solid #8fd2ff;
+}
+
+.contratoLeft p {
+    margin-top: -2px;
+}
+
+.contratoRigth {
+    width: 335px;
+    padding-right: 15px;
+    padding-left: 15px;
+    border-right: 1px solid #8fd2ff;
+}
+
+.participacao {
+    width: 715px;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.participacao p {
+    font-size: 14px;
+    margin: 10px;
+}
+
+.informaParticipacao {
+    position: relative;
+    left: 270px;
+    border: 2px solid #0066cc;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#janelaInfoPart {
+    position: absolute;
+    top: 100px;
+    right: 80px;
+    width: 250px;
+    height: 200px;
+    background: linear-gradient(135deg, #f9f9f9, #ffffff);
+    border: 2px solid #1e88e5;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    color: #333;
+    text-align: center;
+    font-weight: bold;
+    z-index: 2;
+    transition: width 0.5sease-out, height 0.5sease-out;
+}
+
+#janelaInfoPart p {
+    text-align: justify;
+    height: 190px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+#sairInfo {
+    position: absolute;
+    margin: 0px;
+    left: 110px;
+    top: 175px;
+    width: 20px;
+    height: 10px;
+    padding-top: 5px;
+    padding-left: 15px;
+}
+
+#parcelasContainer {
+    position: relative;
+    width: 301px;
+    max-height: 100px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    margin-top: 10px;
+    text-align: end;
+}
+
+#aVista,
+#aPrazo {
+    cursor: pointer;
+    position: relative;
+    top: 2px;
+}
+
+.gridParticipacao {
+    width: 100%;
+    height: 210px;
+    text-align: left;
+    display: grid;
+    overflow: auto;
+    align-content: space-between;
+    grid-template-columns: 3fr 1fr 1fr;
+    grid-template-areas:
+        "p1 p2 p3";
+}
+
+.gridParticipacao::-webkit-scrollbar {
+    width: 8px;
+    height: 5px;
+}
+
+#cad-func {
+    top: 10%;
+    left: 17%;
+    width: 0;
+    height: 0;
+    z-index: 1;
+    position: absolute;
+    background-color: white;
+    border-radius: 15px;
+    border: 2px solid #1e88e5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.5s ease-out, height 0.5s ease-out;
+}
+
+.listaPbotoes {
+    bottom: 0px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.listaPbotoes {
+    margin: 0px;
+}
+
+#resultadoFuncionario {
+    height: 110px;
+    position: relative;
+}
+
+.form {
+    position: relative;
+    bottom: -4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    grid-template-areas:
+        "editarFunc cadFunc";
+}
+
+#editarFunc {
+    grid-area: editarFunc;
+}
+
+#cadastro-func {
+    grid-area: cadFunc;
+    height: 337px;
+}
+
+#cadastro-func .listaPbotoes {
+    position: relative;
+    right: 15px;
+    bottom: 20px;
+}
+
+.listaPessoas {
+    grid-area: p1;
+}
+
+.participacaoResidencial {
+    grid-area: p2;
+}
+
+.participacaoInteriores {
+    grid-area: p3;
+}
+
+.listaPessoas,
+.participacaoResidencial,
+.participacaoInteriores {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.listaPessoaAuto,
+.participacaoResidencialAuto,
+.participacaoInterioresAuto {
+    padding-top: 5px;
+    height: 25px;
+    border: 1px solid #ddd;
+}
+
+.checkResidencial,
+.checkInteriores {
+    cursor: pointer;
+}
+
+.listaPessoaAuto {
+    background-color: #feffc5;
+}
+
+#selecaoFuncionario {
+    position: absolute;
+    top: 10%;
+    left: 4%;
+    width: 0;
+    height: 0;
+    background-color: white;
+    border-radius: 15px;
+    border: 2px solid #1e88e5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    transition: width 0.5s ease-out, height 0.5s ease-out;
+}
+
+#NovaFuncLista {
+    top: -3px;
+    left: -230px;
+    position: relative;
+    width: 35px;
+    height: 15px;
+    margin: 0px;
+    padding-top: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+}
+
+#sairSelecao {
+    top: -15px;
+    left: -10px;
+    width: 25px;
+    position: absolute;
+    padding: 5px;
+}
+
+#confirmarSelecao {
+    top: 70px;
+    width: 25px;
+    position: absolute;
+    padding: 5px;
+}
+
+/* From Uiverse.io by vinodjangid07 */
+.deleteButton {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.deleteButton svg {
+    width: 44%;
+}
+
+.deleteButton:hover {
+
+    overflow: visible;
+}
+
+.bin path {
+    transition: all 0.2s;
+}
+
+.deleteButton:hover .bin path {
+    fill: red;
+}
+
+.deleteButton:active {
+    transform: scale(0.98);
+}
+
+.tooltip {
+    --tooltip-color: rgb(41, 41, 41);
+    position: absolute;
+    top: -40px;
+    background-color: var(--tooltip-color);
+    color: white;
+    border-radius: 5px;
+    font-size: 12px;
+    padding: 8px 12px;
+    font-weight: 600;
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.105);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.5s;
+    z-index: 1;
+}
+
+.tooltip::before {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    content: "";
+    background-color: var(--tooltip-color);
+    bottom: -10%;
+}
+
+.deleteButton:hover .tooltip {
+    opacity: 1;
+}
+
+/*Pagamento*/
+
+.fundoVerde {
+    position: absolute;
+    width: 50px;
+    height: 25px;
+    top: 10px;
+    right: 20px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.fundoVerde label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50px;
+    height: 25px;
+    border-radius: 50px;
+    background: linear-gradient(to bottom, #b3b3b3, #e6e6e6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fundoVerde label:after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.fundoVerde input[type="checkbox"]:checked+label {
+    background: linear-gradient(to bottom, #4cd964, #5de24e);
+}
+
+.fundoVerde input[type="checkbox"]:checked+label:after {
+    transform: translateX(25px);
+}
+
+.fundoVerde label:hover {
+    background: linear-gradient(to bottom, #b3b3b3, #e6e6e6);
+}
+
+.fundoVerde label:hover:after {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+#editarContrato {
+    position: absolute;
+    width: 800px;
+    height: 353px;
+    background-color: white;
+    border-radius: 8px;
+    border: 2px solid #25e51e;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    transition: width 0.5s ease-out, height 0.5s ease-out;
+}
+
+#attContrato {
+    position: absolute;
+    top: -15px;
+    left: 60px;
+    height: 15px;
+    padding: 5px;
+    padding-bottom: 10px;
+}
+
+#sairAttContrato {
+    position: absolute;
+    top: -15px;
+    left: -10px;
+    height: 15px;
+    width: 40px;
+    padding: 5px;
+    padding-bottom: 10px;
+}
+
+#selecaoBotao {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+#carregando {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: 20%;
+    left: 40%;
+    border: 2px solid #ddd;
+    outline: 2px solid #eee;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#carregando img {
+    margin-top: 10px;
+    width: 150%;
+    height: 150%;
+    object-fit: cover;
+}
+
+#contratoVista {
+    border-right: 1px solid #ddd;
+}
+
+#contratoVista,
+#contratoPrazo {
+    display: flex;
+    width: 50%;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+#contratoVista:hover {
+    background-color: #c9c9c9;
+    border-top-left-radius: 25px;
+}
+
+#contratoPrazo:hover {
+    background-color: #c9c9c9;
+    border-top-right-radius: 25px;
+}
+
+#dadosTelaContrato {
+    width: 100%;
+    height: 280px;
+    background-color: #f5f5f5;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+}
+
+#valoresPrazo {
+    height: 60px;
+    left: -15px;
+    position: relative;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 20px;
+}
+
+#infoVista,
+#infoPrazo {
+    width: 40%;
+    height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    justify-content: space-around;
+    padding-left: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-left: #f5f5f5;
+    border-top: 0px;
+    border-radius: 0 0 10px 0;
+}
+
+#dadosVista,
+#dadosPrazo {
+    width: 55%;
+    height: 230px;
+    left: 325px;
+    position: relative;
+}
+
+#dadosVista {
+    top: -220px;
+}
+
+#dadosPrazo {
+    overflow-y: auto;
+    padding-right: 10px;
+    top: -295px;
+}
+
+#dadoValorPagamentoVista {
+    padding: 10px;
+    border-radius: 25px;
+    width: 200px;
+    height: 10px;
+}
+
+
+* Campos de Visualização .campo {
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid #ddd;
+    outline: 1px solid #eee;
+    border-left: #f5f5f5;
+    border-top: 0px;
+    border-radius: 10px;
+}
+
+#parcelasContainerPagar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.quadrado {
+    width: 67px;
+    height: 50px;
+    border: 2px solid #4CAF50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #4CAF50;
+    border-radius: 8px;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.quadrado:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#modalPagamentoVista {
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+    padding-top: 60px;
+    backdrop-filter: blur(2px);
+}
+
+#modalPagamento.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+    padding-top: 60px;
+    backdrop-filter: blur(2px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background-color: #ffffff;
+    margin: auto;
+    padding: 35px 30px;
+    border-radius: 14px;
+    border: none;
+    width: 90%;
+    max-width: 460px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.3s ease;
+    position: relative;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    font-size: 22px;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#valorModal {
+    padding: 12px 14px;
+    font-size: 16px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: border 0.2s ease;
+}
+
+#valorModal:focus {
+    outline: none;
+    border-color: #28a745;
+}
+
+#situacao {
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+#fecharModal,
+#fecharModalVista {
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    width: 40px;
+}
+
+#confirmarPagamentoModal:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#conteudoVerGrid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+#filtroExtra {
+    width: 25px;
+    overflow: hidden;
+    height: 59px;
+    position: absolute;
+    left: 510px;
+    top: 16px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f1f5f1;
+    background: linear-gradient(135deg, #f1f5f1, #f1f5f1);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 0 15px 15px 0;
+    transition: width 0.3s ease;
+    white-space: nowrap;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#filtroExtra:hover {
+    width: 263px;
+    color: black;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.filtro-container p {
+    width: 265px;
+    display: flex;
+    margin: 0;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#filtrar {
+    margin-top: 0;
+    margin-bottom: 7px;
+    width: 100px;
+}
+
+#filtro {
+    width: 450px;
+    background: linear-gradient(135deg, #e8f5e9, #f4f4f4);
+    padding: 20px;
+    margin-bottom: 10px;
+    border-radius: 15px 0 15px 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#filtro input,
+#filtro select,
+#tipo {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#filtro input:focus,
+#filtro select:focus {
+    border-color: #4CAF50;
+}
+
+#filtroStatus {
+    cursor: pointer;
+}
+
+#resultados {
+    position: relative;
+    top: -44px;
+}
+
+#resultadoSituacao {
+    font-size: 16px;
+    flex-direction: column;
+    background: linear-gradient(135deg, #e8f5e9, #f9f9f9);
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding-top: 10px;
+    padding-bottom: 14px;
+    max-width: 650px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.info-grid {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.info-grid p {
+    margin: 0;
+    padding: 10px 15px;
+    border-radius: 8px;
+    width: 100%;
+    text-align: left;
+    font-weight: 600;
+    background-color: #ffffffcc;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+    transition: background-color 0.25s ease;
+}
+
+.info-grid p:hover {
+    background-color: #dcedc8cc;
+    cursor: default;
+}
+
+.info-grid span {
+    float: right;
+    color: #4caf50;
+    font-weight: 700;
+}
+
+#tabelaSituacaoContainer {
+    position: relative;
+    top: 18px;
+    max-height: 420px;
+    overflow-y: auto;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    border-collapse: collapse;
+}
+
+#tabelaSituacao {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#tabelaSituacao thead th {
+    position: sticky;
+    top: 0;
+    background-color: #4CAF50;
+    color: white;
+    z-index: 1;
+    padding: 12px;
+    border-bottom: 2px solid #ccc;
+}
+
+#tabelaSituacao tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+#tabelaSituacao tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+#tabelaSituacao tbody tr:hover {
+    background-color: #cecece;
+    transition: background 0.2s;
+}
+
+#tabelaSituacaoContainer::-webkit-scrollbar {
+    width: 10px;
+}
+
+#tabelaSituacaoContainer::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#tabelaSituacaoContainer::-webkit-scrollbar-thumb {
+    background: #4CAF50;
+    border-radius: 10px;
+    border: 2px solid #fff;
+}
+
+#tabelaSituacaoContainer::-webkit-scrollbar-thumb:hover {
+    background: #388e3c;
+}
+
+#corpoModalDetalhes {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 15px;
+    z-index: 1;
+}
+
+#conteudoModalDetalhes {
+    position: relative;
+    z-index: 2;
+}
+
+
+.detalhes-grid {
+    display: grid;
+    text-align: justify;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px 24px;
+    padding: 20px;
+    background: #f9fafa;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    color: #333;
+}
+
+.detalhes-grid p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.detalhes-grid strong {
+    color: #2e7d32;
+    font-weight: 700;
+}
+
+#detalheArquivoContrato {
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+#detalheArquivoContrato:hover {
+    color: #1565c0;
+    text-decoration: underline;
+}
+
+#detalheSemArquivo {
+    color: #999;
+    font-style: italic;
+}
+
+#modalDetalhes {
+    position: fixed;
+    top: 20%;
+    left: 31%;
+    z-index: 2;
+    width: 500px;
+}
+
+#modalDetalhes h2 {
+    padding: 0;
+}
+
+#modalContentDetalhes {
+    background-color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    position: absolute;
+    width: 90%;
+    max-width: 460px;
+}
+
+#sairModalDetalhes {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    padding: 10px;
+    margin: 0;
+    z-index: 2;
+}
+
+#tipoStatus,
+#tipoStatusOculto {
+    position: absolute;
+    top: -5px;
+    right: 10px;
+    width: 120px;
+}
+
+#tipoStatusOculto {
+    display: none;
+    width: 140px;
+}
+
+#verFuncionario {
+    display: none;
+    margin: 20px;
+    margin-top: 110px;
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 38px;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.card-funcionario {
+    background: linear-gradient(135deg, #f1f5f1, #e0f2ff);
+    border: 1px solid #b0d8f5;
+    border-radius: 12px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    width: 250px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.card-funcionario:hover {
+    transform: scale(1.03);
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card-funcionario p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.status-resumo {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 0 10px;
+}
+
+.status-coluna {
+    width: 48%;
+    background: #f4faff;
+    border: 1px solid #b8daff;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.1);
+}
+
+.status-coluna h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #3178c6;
+}
+
+.status-coluna p {
+    margin: 8px 0 0;
+    font-size: 20px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.modalDetalhesFuncionario {
+    display: none;
+    position: fixed;
+    z-index: 5;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content-funcionario {
+    background: #ffffff;
+    position: relative;
+    left: 410px;
+    top: 50px;
+    padding: 30px;
+    border-radius: 15px;
+    width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+    font-family: 'Segoe UI', sans-serif;
+    animation: abrirModal 0.3s ease-out;
+}
+
+.titulo-modal {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1a73e8;
+    font-size: 24px;
+}
+
+.info-funcionario p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.ganhos-contrato {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f4f9ff;
+    border: 1px solid #d0e7ff;
+    border-radius: 10px;
+}
+
+.ganhos-contrato h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.lista-ganhos {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.lista-ganhos li {
+    background: #e3f2fd;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #1a1a1a;
+}
+
+.total-final {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #222;
+}
+
+#funcionarioH2 {
+    margin-top: -80px;
+}
+
+/* Animação de entrada */
+@keyframes abrirModal {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Formatação para tela menor */
+@media screen and (max-width: 712px) {
+    body {
+        font-size: 0.6em;
+        line-height: 1.4;
+    }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VinculaGO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="Icone.ico" type="image/png">
+</head>
+
+<body>
+    <main id="pagina">
+        <div class="cabecalho -flex">
+            <h1>Assistente de Gestão Financeira</h1>
+        </div>
+        <div id="menu" class="botao" onclick="showScreen('menu.html')">Tela Inicial</div>
+        <div id="menuUp" class="circular" onclick="minimizar()">
+            <img id="setaImage" src="setaUp.gif" alt="Seta">
+        </div>
+        <button id="sairTela" class="botao" onclick="sair()">Sair</button>
+        <div class="aba -flex"></div>
+        <div class="botoes -flex" id="menuButtons">
+            <button class="botao" style="margin-left: 0px;" onclick="showScreen('cadastro_cliente.html')">Cadastro de Cliente</button>
+            <button class="botao" onclick="showScreen('cadastro_contrato.html')">Cadastro de Contrato</button>
+            <button class="botao" onclick="showScreen('atualizar_valor.html')">Pagamentos</button>
+            <button class="botao" onclick="showScreen('visualizar_situacao.html')">Relatórios Financeiros</button>
+        </div>
+        <div id="conteudo">
+            <div class="vincula-center">
+                <img src="vincula_logo.png" alt="Logo VinculaGO" class="vincula-logo">
+                <p class="vincula-subtitulo">Gerenciando com Eficiência e Inovação</p>
+            </div>
+        </div>
+        <footer class="rodaPe -flex">© 2025 Gabriel Ramos Corrêa</footer>
+    </main>
+    <script type="text/javascript" src="/eel.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

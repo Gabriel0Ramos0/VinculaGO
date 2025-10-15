@@ -1,0 +1,70 @@
+<h2 style="text-align: center;">Cadastro de Cliente</h2>
+
+<div id="conteudoGrid" style="margin-top: 0px;">
+    <div class="buscar">
+        <h4 style="margin-top: 0px;">Buscar Cliente</h4>
+        <p style="text-align: center;">Buscar Cliente: <input type="text" id="buscarCliente" class="formaInput"
+                placeholder="Buscar Cliente" title="Busque pelo ID, Nome, CPF ou Razão Social, Nome Fantasia e CNPJ"></p>
+        <button class="botao" style="margin-top: 0px;" onclick="buscarCliente()">Buscar</button>
+        <div id="listaCliente" class="cliente-lista"></div>
+    </div>
+
+    <div class="pessoal">
+        <h4>Dados Pessoais</h4>
+        <p class="-flex">Pessoa Fisica
+            <input type="radio" name="tipoPessoa" id="fisica" checked onchange="marcarPessoa('fisica')"
+                style="margin-right: 15px; margin-left: 8px; margin-bottom: 5px;">
+            Pessoa Jurídica
+            <input type="radio" name="tipoPessoa" id="juridica" onchange="marcarPessoa('juridica')"
+                style="margin-right: 15px; margin-left: 8px; margin-bottom: 5px;">
+        </p>
+        <div class="dados" id="dadosPessoaFisica">
+            <div style="width: 300px;">
+                <p>Nome: <input type="text" id="clienteNome" class="formaInput" placeholder="Nome do Cliente"></p>
+                <p>Sobrenome: <input type="text" id="sobreNome" class="formaInput" placeholder="Sobrenome do Cliente"></p>
+                <p>RG: <input type="text" id="rg" class="formaInput" placeholder="00.000.000-0 (Opcional)" oninput="formatarRG(this)" maxlength="12"></p>
+                <p>CPF: <input type="text" id="cpf" class="formaInput" placeholder="000.000.000-00" oninput="formatarCPF(this)" maxlength="14"></p>
+                <p>Contato: <input type="text" id="contato" class="formaInput" placeholder="(00) 0 0000-0000" oninput="formatarContato(this)" maxlength="15"></p>
+            </div>
+        </div>
+
+        <div class="dados" id="dadosPessoaJuridica" style="display: none;">
+            <div style="width: 320px;">
+                <p>Razão Social: <input type="text" id="razaoSocial" class="formaInput" placeholder="Razão Social"></p>
+                <p>Nome Fantasia <input type="text" id="nomefantasia" class="formaInput" placeholder="Nome Fantasia"></p>
+                <p>CNPJ: <input type="text" id="cnpj" class="formaInput" placeholder="00.000.000/0000-00" oninput="formatarCNPJ(this)" maxlength="18"></p>
+                <p>Inscrição Estadual: <input type="text" id="inscricaoEstadual" class="formaInput" placeholder="00000000 (Opcional)" maxlength="8"></p>
+                <p>Contato 1: <input type="text" id="contatoJuridico" class="formaInput" placeholder="(00) 0 0000-0000"oninput="formatarContato(this)" maxlength="15"></p>
+                <p>Contato 2: <input type="text" id="contatoJuridico2" class="formaInput" placeholder="(00) 0 0000-0000 (Opcional)"oninput="formatarContato(this)" maxlength="15"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="localizacao">
+        <h4>Localização</h4>
+        <div style="width: 280px;">
+            <p style="text-align: center;"><b>Endereço 1</b></p>
+            <p>Endereço: <input type="text" id="endereco" class="formaInput" placeholder="Local"></p>
+            <p>Cidade: <input type="text" id="cidade" class="formaInput" placeholder="Cidade"></p>
+            <p>Estado: <input type="text" id="estado" class="formaInput" placeholder="Estado"></p>
+            <p>CEP: <input type="text" id="cep" placeholder="00000-000" class="formaInput" oninput="formatarCEP(this)" maxlength="9"></p>
+            <p style="text-align: center;"><b>Endereço 2 (Opcional)</b></p>
+            <p>Endereço: <input type="text" id="endereco2" class="formaInput" placeholder="Local"></p>
+            <p>Cidade: <input type="text" id="cidade2" class="formaInput" placeholder="Cidade"></p>
+            <p>Estado: <input type="text" id="estado2" class="formaInput" placeholder="Estado"></p>
+            <p>CEP: <input type="text" id="cep2" class="formaInput" placeholder="00000-000" oninput="formatarCEP(this)" maxlength="9"></p>
+        </div>
+    </div>
+    <div id="resultadoCliente"></div>
+</div>
+
+<div style="text-align: center; margin-top: 0px;">
+    <button class="botao Verde" onclick="cadastrarCliente()">Cadastrar</button>
+    <button class="botao" id="edi" onclick="editarCliente()">Editar Dados</button>
+    <button class="botao Verde" id="sal" style="position: relative; display: none;" onclick="salvarCliente()">Salvar Mudança</button>
+    <button class="botao" onclick="limparFormulario()">Limpar</button>
+    <button class="botao Vermelho" onclick="excluirCliente(document.getElementById('listaCliente').value)">Excluir Cliente</button>
+
+</div>
+
+<script type="text/javascript" src="/eel.js"></script>

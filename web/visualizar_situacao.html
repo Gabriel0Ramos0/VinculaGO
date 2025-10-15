@@ -1,0 +1,137 @@
+<h2 style="padding-left: 500px; margin-top: 32px; margin-bottom: -10px;">Status dos Contratos</h2>
+<div id="filtroExtra">
+    <label for="tipo">Forma de Pagamento:</label>
+    <select id="tipo">
+        <option value="">Todos</option>
+        <option value="a vista">A Vista</option>
+        <option value="a prazo">A Prazo</option>
+    </select>
+</div>
+<button id="tipoStatus" class="botao Verde" onclick="mudarTipoStatus()">Exibir Funcionários</button>
+<button id="tipoStatusOculto" class="botao Verde" onclick="mudarTipoStatusOculto()">Ocultar Funcionários</button>
+
+<div id="conteudoVerGrid" style="display: flex; justify-content: space-between;">
+
+    <div id="resultados">
+        <div id="filtro">
+            <div class="filtro-container">
+                <label for="filtroContrato">Contrato:</label>
+                <input type="text" id="filtroContrato" placeholder="Digite o nome do contrato">
+            </div>
+            <div class="filtro-container">
+                <label for="filtroStatus">Status:</label>
+                <select id="filtroStatus">
+                    <option value="">Todos</option>
+                    <option value="aberto">Em Aberto</option>
+                    <option value="atrasado">Atrasado</option>
+                    <option value="pago">Pago</option>
+                </select>
+            </div>
+            <div class="filtro-container">
+                <p>Data Inicio:<input type="date" id="filtroDataInicio" style="width: 150px;"></p>
+                <p>Data Fim:<input type="date" id="filtroDataFim" style="width: 150px;"></p>
+            </div>
+            <button id="filtrar" class="botao" onclick="filtrarTabela()">Filtrar</button>
+        </div>
+        <div id="resultadoSituacao">
+            <div class="info-grid">
+                <p>Total a Receber: <span id="totalReceber"></span></p>
+                <p>Total que falta Receber: <span id="totalAReceberFinal"></span></p>
+                <p>Recebido até agora: <span id="totalRecebido"></span></p>
+                <p>Contratos em Aberto: <span id="contratosEmAberto"></span></p>
+                <p>Contratos Pagos: <span id="contratosPagos"></span></p>
+                <p>Pagamentos a Vista: <span id="totalVista"></span></p>
+                <p>Pagamentos a Prazo: <span id="totalPrazo"></span></p>
+                <p id="qtParcelasAtrasadas" style="display: none;">Quantidade de Parcelas Atrasadas: <span
+                        id="parcelasAtrasadas"></span></p>
+            </div>
+        </div>
+    </div>
+    <div id="tabelaSituacaoContainer">
+        <table id="tabelaSituacao">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Valor Total</th>
+                    <th>Recebido</th>
+                    <th>Status</th>
+                    <th>Vencimento</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div id="modalDetalhes" class="modal" style="display: none;">
+        <div id="modalContentDetalhes" class="modal-content" style="padding-top: 0;">
+            <div id="corpoModalDetalhes"></div>
+            <h2>Detalhes do Contrato</h2>
+            <div id="conteudoModalDetalhes">
+                <div id="detalhes-grid" class="detalhes-grid">
+                    <p><strong>ID:</strong> <span id="detalheId"></span></p>
+                    <p><strong>Nome:</strong> <span id="detalheNome"></span></p>
+                    <p><strong>Tipo de Pagamento:</strong> <span id="detalheTipoPagamento"></span></p>
+                    <p><strong>Valor Total:</strong> <span id="detalheValorTotal"></span></p>
+                    <p><strong>Valor Recebido:</strong> <span id="detalheRecebido"></span></p>
+                    <p><strong>Residencial Receberá:</strong> <span id="detalheResidencial"></span></p>
+                    <p><strong>Interior Receberá:</strong> <span id="detalheInterior"></span></p>
+                    <p><strong>Status:</strong> <span id="detalheStatus"></span></p>
+                    <p><strong>Data Início:</strong> <span id="detalheDataInicio"></span></p>
+                    <p><strong>Data Vencimento:</strong> <span id="detalheVencimento"></span></p>
+                    <p><strong>Parcelas:</strong> <span id="detalheParcelas"></span></p>
+                    <p><strong>Descrição:</strong> <span id="detalheDescricao"></span></p>
+                    <p><strong>Arquivo do Contrato:</strong>
+                        <button id="AbrirPdf" class="botao" style="display:none;">Abrir PDF</button>
+                        <span id="detalheSemArquivo">Nenhum arquivo anexado.</span>
+                    </p>
+                </div>
+            </div>
+            <button id="sairModalDetalhes" class="botao Vermelho" onclick="fecharModalDetalhes()">Fechar</button>
+        </div>
+    </div>
+</div>
+<div id="verFuncionario">
+    <h2 id="funcionarioH2">Funcionários</h2>
+    <div class="status-resumo">
+        <div class="status-coluna">
+            <h3>Residencial</h3>
+            <p id="totalResidencial">R$ 0,00</p>
+        </div>
+        <div class="status-coluna">
+            <h3>Interior</h3>
+            <p id="totalInterior">R$ 0,00</p>
+        </div>
+    </div>
+    <div id="cardsFuncionarioContainer" class="cards-container"></div>
+</div>
+
+<div id="detalhesFuncionarioModal" class="modalDetalhesFuncionario">
+    <div class="modal-content-funcionario">
+        <h2 class="titulo-modal">Detalhes do Funcionário</h2>
+
+        <div class="info-funcionario">
+            <p><strong>ID:</strong> <span id="modalID"></span></p>
+            <p><strong>Nome:</strong> <span id="modalNome"></span></p>
+            <p><strong>Cargo:</strong> <span id="modalCargo"></span></p>
+            <p><strong>CPF:</strong> <span id="modalCPF"></span></p>
+        </div>
+
+        <div class="ganhos-contrato">
+            <h3>Ganhos por Contrato</h3>
+            <ul id="listaGanhos" class="lista-ganhos"></ul>
+        </div>
+
+        <div class="total-final">
+            <p><strong>Total:</strong> <span id="modalTotal"></span></p>
+        </div>
+        <div id="resultadoDetalhes"></div>
+
+        <button class="botao Vermelho" onclick="fecharModalFuncionario()">Fechar</button>
+    </div>
+</div>
+
+
+
+<script type="text/javascript" src="/eel.js"></script>

@@ -1,0 +1,91 @@
+<div id="dadosContratoModal" class="dadosContrato" style=" padding-bottom: 0px;">
+    <h4 id="tituloDadosContrato" style="text-align: center;">Dados do Contrato</h4>
+    <button id="sairAttContrato" class="botao Vermelho" onclick="sairAttContrato()">Sair</button>
+    <button id="attContrato" class="botao" onclick="atualizarContrato()">Atualizar Dados</button>
+    <div class="contratoGrid">
+        <div class="contratoLeft">
+            <p>Nome do Contrato: <input type="text" id="contratoNome" class="formaInput" placeholder="Nome do Contrato" required></p>
+            <p>Valor Total do Contrato: <input type="text" id="valorTotal" class="formaInput" placeholder="R$ 000.000,00" required oninput="formatarValorTotal(this)"></p>
+            <p>Residencial: 
+                <input id="residencialPorcent" class="formaInput" type="text" placeholder="%" oninput="atualizarDistribuicao('residencialPorcent'); addPorcentagemPart(this)"> 
+                <input id="valorResidencial" class="formaInput" type="text" placeholder="R$ 000.000,00" oninput="atualizarDistribuicao('valorResidencial')">
+            </p>
+            <p>Interiores: 
+                <input id="interioresPorcent" class="formaInput" type="text" placeholder="%" oninput="atualizarDistribuicao('interioresPorcent'); addPorcentagemPart(this)"> 
+                <input id="valorInteriores" class="formaInput" type="text" placeholder="R$ 000.000,00" oninput="atualizarDistribuicao('valorInteriores')">
+            </p>
+            <p>Data Início: <input style="width: 172px;" type="date" id="dataInicio" class="formaInput"  required></p>
+            <p>Data Fim: <input style="width: 172px;" type="date" id="dataTermino" class="formaInput"  required></p>
+            <p style="text-align: left;">Campo para descrição do Contrato: </p>
+            <textarea id="descricaoContrato" class="formaInput" placeholder="Descrição do Contrato" style="width: 323px; height: 70px;"></textarea>
+        </div>
+        <div class="contratoRigth">
+            <h4>Forma de Pagamento</h4>
+            <p style="text-align: center;">Valor do Contrato: <span id="valorInicial" class="valor"></span></p>
+            <p style="text-align: center;">
+                A vista: <input type="radio" name="a-vista" id="aVista" onchange="marcarVista('vista')">                    
+                A Prazo: <input type="radio" name="a-prazo" id="aPrazo" onchange="marcarPrazoAtt('prazo')">
+            </p>
+            <p id="forma" style="margin-bottom: 0px; text-align: center;"></p>
+        </div>
+        <div class="participacao">
+            <h4 style="padding-left: 20px;">Participação</h4>
+            <div class="participacaoVista" style="display: block;">
+                <button id="NovaFuncLista" class="botao Verde" onclick="adicionarFuncionario()">Novo</button>
+                <button class="botao Verde" style="margin: 0px; padding: 5px; position: relative; left: -35px;" onclick="cad()">Cadastrar Funcionário</button><p>
+                    <div id="cad-func" style="display: none; top: 0px;">
+                        <h3>Cadastro de Funcionário</h3>
+                        <div class="form">
+                            <div id="editarFunc" style="display: none;">
+                                <div class="buscar">
+                                    <h4 style="margin-top: 0px;">Buscar Funcionário</h4>
+                                    <p style="text-align: center;">Buscar Funcionário: <input type="text" class="formaInput"  id="buscarFuncionario"
+                                            placeholder="Buscar Funcionário" title="Busque pelo ID, Nome, ou CPF (000.000.000-00)"></p>
+                                    <button class="botao" style="margin-top: 0px;" onclick="buscarFuncionario()">Buscar</button>
+                                    <div id="listaFuncionario" class="cliente-lista"></div>
+                                </div>
+                            </div>
+                            <div id="cadastro-func" class="pessoal">
+                                <h4>Dados Pessoais</h4>
+                                <div class="dados" id="dadosPessoaFisica">
+                                    <div style="width: 300px;">
+                                        <p>Nome: <input type="text" id="nomeFuncionario" class="formaInput"  placeholder="Nome do Funcionário"></p>
+                                        <p>Cargo: <input type="text" id="cargoFuncionario" class="formaInput"  placeholder="Auxi Admistrativo"></p>
+                                        <p>CPF: <input type="text" id="cpfFuncionario" class="formaInput"  placeholder="000.000.000-00" oninput="formatarCPF(this)" maxlength="14"></p>
+                                        <p>Contato: <input type="text" id="contatoFuncionario" class="formaInput"  placeholder="(00) 0 0000-0000" oninput="formatarContato(this)" maxlength="15"></p>
+                                    </div>
+                                    <div id="resultadoFuncionario"></div>
+                                </div>
+                                <div class="listaPbotoes">
+                                    <button id="botaoEditar" class="botao" style="width: 60px" onclick="editarFuncionarios()">Editar</button>
+                                    <button id="botaoSalvar" class="botao Verde" style="width: 60px;" onclick="cadastrarFuncionario()">Cadastrar</button>
+                                    <button id="botaoExcluir" class="botao Vermelho" style="width: 50px;" onclick="fecharTela()">Fechar</button>
+                                </div>
+                            </div>  
+                        </div>                  
+                    </div>
+                <div style="display: flex;">
+                    <p style="text-align: center; padding-bottom: 5px; padding-left: 180px;"><b>Funcionários</b></p>
+                    <p style="text-align: center; padding-bottom: 5px; padding-left: 165px;"><b>Residencial</b></p>
+                    <p style="text-align: center; padding-bottom: 5px; padding-left: 50px;"><b>Interiores</b></p>
+                </div>
+                <div class="gridParticipacao">
+                    <div class="listaPessoas"></div>
+                    <div class="participacaoResidencial"></div>
+                    <div class="participacaoInteriores"></div>
+                </div>
+                <div id="selecaoFuncionario" style="display: none; top: 0px; left: 0px;">
+                    <div class="buscar" style="border-radius: 15px;">
+                        <button id="sairSelecao" class="botao" onclick="fecharSelecao()">⬅</button>
+                        <h4 style="margin-top: 0px;">Buscar Funcionário</h4>
+                        <p style="text-align: center;">Buscar Funcionário: <input type="text" class="formaInput"  id="buscarFuncionarioSelecao"
+                                placeholder="Buscar Funcionário" title="Busque pelo ID, Nome, ou CPF (000.000.000-00)"></p>
+                        <button class="botao" style="margin-top: 0px; position: relative; left: -10px;" onclick="buscarFuncionario()">Buscar</button>
+                        <button id="confirmarSelecao" class="botao Verde" onclick="confirmarSelecao()">✔</button>
+                        <div id="listaFuncionarioSelecao" class="cliente-lista" style="margin-bottom: 10px; padding-left: 0px; width: 393px; white-space: initial;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
