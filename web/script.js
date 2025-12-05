@@ -2635,7 +2635,19 @@ function formatarValorBR(valor) {
 }
 
 function abrirModalPagamento(parcela, numeroParcela) {
-    document.getElementById('parcelaNomeModal').innerText = `Parcela ${numeroParcela}`;
+    let nomeFormatado = '';
+
+    if (parcela.id.startsWith('parcelaPendente_')) {
+        const numero = parcela.id.split('_')[1];
+        nomeFormatado = `Pendente ${numero}`;
+    } else if (parcela.id.startsWith('parcela')) {
+        const numero = parcela.id.replace('parcela', '');
+        nomeFormatado = `Parcela ${numero}`;
+    } else {
+        nomeFormatado = `Parcela ${numeroParcela}`;
+    }
+
+    document.getElementById('parcelaNomeModal').innerText = nomeFormatado;
     document.getElementById('situacao').innerText = "";
     let valor = 0;
 
@@ -2669,7 +2681,7 @@ let valorInteiro;
 
 function formatarMoedaBRParcelas(input) {
     const valorAPagar = parseFloat(parcelaTemp.replace('R$', '').replace(/\./g, '').replace(',', '.'));
-    
+
     let valor = input.value;
     valor = valor.replace(/\D/g, "");
     valor = parseFloat(valor) / 100;
@@ -3022,6 +3034,8 @@ async function filtrarTabela() {
     const dataInicio = document.getElementById('filtroDataInicio').value;
     const dataFim = document.getElementById('filtroDataFim').value;
 
+    const hoje = new Date();
+
     const filtrados = contratos.filter(contrato => {
         const status = (contrato.status || '').toLowerCase();
         const nomeContrato = (contrato.nome || '').toLowerCase();
@@ -3029,7 +3043,19 @@ async function filtrarTabela() {
 
         const statusFormatado = status === '' ? 'aberto' : status;
 
-        const statusCondicao = filtroStatus === '' || statusFormatado === filtroStatus;
+        let statusCondicao = true;
+
+        if (filtroStatus === 'atrasado') {
+            const fim = contrato.data_termino ? new Date(contrato.data_termino) : null;
+
+            statusCondicao =
+                fim &&
+                fim <= hoje &&
+                status !== "pago";
+
+        } else {
+            statusCondicao = filtroStatus === '' || statusFormatado === filtroStatus;
+        }
         const nomeCondicao = nomeBusca === '' || nomeContrato.includes(nomeBusca);
         const tipoCondicao = tipo === '' || tipoPagamento === tipo;
 
